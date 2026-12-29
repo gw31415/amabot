@@ -1,5 +1,6 @@
 name = "amabot"
 main = "dist/index.js"
+minify = true
 compatibility_date = "2025-09-27"
 compatibility_flags = ["nodejs_compat"]
 

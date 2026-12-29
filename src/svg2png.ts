@@ -12,5 +12,16 @@ export async function svgToPng(
 ): Promise<Uint8Array> {
   await init();
   const resvg = new Resvg(...opts);
-  return resvg.render().asPng();
+  try {
+    const image = resvg.render();
+    try {
+      // asPng returns its own Uint8Array. Neither Wasm allocation needs to
+      // survive the request or wait for JavaScript garbage collection.
+      return image.asPng();
+    } finally {
+      image.free();
+    }
+  } finally {
+    resvg.free();
+  }
 }
